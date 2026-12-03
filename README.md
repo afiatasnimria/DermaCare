@@ -1,142 +1,122 @@
+# DermaCare
 
-# ✨ DermaCare – Personalized Skincare Assistant
+DermaCare is a static-first skincare guidance app with a small Node.js server. A short skin check builds an educational AM/PM routine, listens for conflicts between actives, and searches live skincare listings from Open Beauty Facts.
 
-<p align="center">
-  <strong>Your Skin. Your Routine. Your Care.</strong>
-</p>
+## Features
 
-<p align="center">
-  A personalized skincare platform that helps users discover suitable skincare products and build daily routines based on their skin type, concerns, sensitivity, and budget.
-</p>
+- Three-step skin check for skin type, concern, sensitivity, climate, budget, routine level, actives, and secondary concerns.
+- Personalised ingredient focus with plain-language cautions.
+- AM/PM routine, weekly routine grid, daily progress tracker, and 30-day consistency view.
+- Live Open Beauty Facts product search with skincare filtering, match reasons, category filters, sorting, and source links.
+- Product comparison, saved products drawer, and a local skin journal.
+- Ingredient library with category filters and focused guides.
+- Compatibility checker for common active combinations.
+- Local-only persistence through `localStorage`; there is no account system or analytics.
+- Responsive layout, keyboard-operable dialogs, reduced-motion support, and a no-JavaScript content fallback.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
-</p>
+## Requirements
 
----
+- Node.js 18 or newer (Node.js 22 is used for local verification).
+- No package installation is required for normal use.
 
-## 🌸 About the Project
+## Run Locally
 
-**DermaCare** is a web-based skincare assistance platform designed to make skincare decisions easier and more personalized.
-
-Users can complete a skin assessment and receive tailored morning and nighttime skincare routines. The platform also provides skincare product recommendations using live product data, helping users explore products based on their individual needs.
-
-## ✨ Key Features
-
-- **Personalized Skin Assessment** – Select skin type, skin concerns, sensitivity level, climate, budget, and existing active ingredients.
-- **Smart Routine Generation** – Generate customized morning and nighttime skincare routines.
-- **Live Product Discovery** – Retrieve skincare product recommendations using the Open Beauty Facts API.
-- **Product Search & Filtering** – Search products by keywords and filter by category.
-- **Ingredient Exploration** – Discover skincare ingredients such as Niacinamide and Vitamin C.
-- **Product Matching** – View product match scores based on individual skincare preferences.
-- **Custom Product Selection** – Add or remove products from your personalized skincare routine.
-- **Offline Fallback** – Access fallback product recommendations when live product data is unavailable.
-- **Responsive Interface** – Enjoy a user-friendly experience across different screen sizes.
-
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Styling and responsive design |
-| JavaScript | Interactive features and recommendation logic |
-| Node.js | Backend server and API handling |
-| Open Beauty Facts API | External skincare product data |
-
-## ⚙️ How It Works
-
-1. **Skin Assessment** – Provide information about your skin type, concerns, sensitivity, and preferences.
-2. **Personalized Recommendations** – Get suitable skincare ingredient recommendations.
-3. **Routine Generation** – Receive separate morning and nighttime skincare routines.
-4. **Product Discovery** – Browse, search, and filter skincare products.
-5. **Build Your Routine** – Select preferred products and organize your skincare essentials.
-
-## 📂 Project Structure
-
-```text
-DermaCare/
-│
-├── assets/
-│   └── Product images and visual assets
-│
-├── index.html
-├── styles.css
-├── app.js
-├── server.js
-├── package.json
-└── README.md
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js (version 18 or later)
-- npm
-
-### Installation
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/afiatasnimria/DermaCare.git
-```
-
-**2. Navigate to the project directory**
-
-```bash
-cd DermaCare
-```
-
-**3. Install dependencies**
-
-```bash
-npm install
-```
-
-**4. Start the application**
-
-```bash
+```powershell
 npm start
 ```
 
-**5. Open in your browser**
+Open `http://localhost:4173`.
 
-```text
-http://localhost:4173
+Chrome headless verification was run against the app with live Open Beauty Facts data.
+
+## Test
+
+```powershell
+npm test
 ```
 
-## 🔌 API Integration
+The test suite uses the built-in `node:test` runner and covers profile sanitization, search terms, compatibility rules, ingredient matching, product normalization, scoring, deduplication, static serving, security headers, and API error handling.
 
-DermaCare integrates with the **Open Beauty Facts API** to retrieve skincare product information.
+## API
 
-The backend handles product discovery, recommendation filtering, and product data processing.
+### `GET /api/health`
 
-If live product retrieval is unavailable, the application uses predefined fallback products to maintain the browsing experience.
+Returns a basic service health response.
 
-## 🎯 Project Goals
+### `GET /api/library`
 
-- Make skincare guidance more accessible.
-- Encourage personalized skincare routines.
-- Help users explore products based on their skin concerns.
-- Simplify skincare ingredient discovery.
-- Provide a practical and user-friendly skincare experience.
+Returns the ingredient library, compatibility rules, active options, and concerns.
 
-## ⚠️ Disclaimer
+### `POST /api/compatibility`
 
-DermaCare provides educational skincare guidance and general product suggestions. It is not a medical diagnostic tool and does not replace professional dermatological advice.
+```json
+{
+  "keys": ["retinoid", "aha", "bha"]
+}
+```
 
-## 👩‍💻 Developer
+Returns the worst compatibility level, matching pairs, and summary.
 
-**Afia Tasnim Ria**
+### `POST /api/recommendations`
 
-- GitHub: [@afiatasnimria](https://github.com/afiatasnimria)
+```json
+{
+  "profile": {
+    "skinType": "combination",
+    "concern": "acne",
+    "sensitivity": "medium",
+    "climate": "humid",
+    "budget": "budget",
+    "routine": "minimal",
+    "actives": ["bha"],
+    "secondaryConcerns": ["spots"]
+  },
+  "filter": "all",
+  "query": ""
+}
+```
 
----
+Returns live skincare products with transparent match scores and reasons. If upstream data is unavailable, the response uses clearly labelled local examples.
 
-<p align="center">
-  <strong>Made with care for healthier skincare habits. 🌷</strong>
-</p>
+Unknown API routes return JSON `404` responses. Static methods other than `GET` and `HEAD` return `405`. Request bodies are capped at 64 KB, and upstream requests time out after nine seconds.
+
+## Data and Honesty Rules
+
+- Product names, brands, ingredient lists, and images come from Open Beauty Facts and link back to the source.
+- Prices and ratings are not supplied by the source and are shown as unavailable rather than inferred.
+- Recommendation scores explain observable matches from the listing text. They are not safety guarantees.
+- DermaCare is educational guidance, not a diagnosis or prescription.
+- Fallback products are explicitly labelled local examples.
+
+## Architecture
+
+- `index.html` - semantic page structure, sections, dialogs, and content.
+- `styles.css` - design tokens, responsive layout, component styling, and motion preferences.
+- `app.js` - browser state, wizard, dashboard, routine, product UI, wishlist, comparison, journal, checker, and library.
+- `data.js` - shared skincare knowledge module for browser and server use.
+- `server.js` - static serving, security headers, validation, Open Beauty Facts integration, caching, scoring, and APIs.
+- `test/recommendation.test.js` - unit and HTTP integration tests.
+- `assets/` - attributed skincare and lifestyle photos.
+
+The browser and server share `data.js`. The server remains responsible for validation, fetching, filtering, caching, and scoring. The browser remains responsible for presentation and local interaction state.
+
+## Privacy and Security
+
+- Skin profile, routine ticks, saved products, and journal entries stay in the browser under `dermacare.v2`.
+- No account, tracking pixel, or analytics service is included.
+- Security headers include CSP, `X-Content-Type-Options`, `X-Frame-Options`, referrer policy, and a permissions policy.
+- Static file resolution blocks path traversal, and unsupported methods and unknown API routes return safe errors.
+- All upstream text inserted into generated markup is escaped.
+
+## Known Limitations
+
+- Live results depend on Open Beauty Facts availability and listing quality.
+- Prices and ratings are not available, so budget choices only shape the number of suggested routine steps.
+- Product photos may be missing or low quality upstream.
+- Browser storage can be cleared by the user or by private-browsing rules.
+- The app cannot verify a product's suitability for an individual beyond the information in its listing.
+- Persistent, painful, one-sided, or rapidly changing skin concerns need a dermatologist.
+
+## Imagery
+
+Lifestyle and product imagery is stored under `assets/` and credited in the site footer. Image suitability was reviewed from source metadata; no browser-based visual review was possible in this environment.
